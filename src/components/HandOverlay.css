@@ -1,0 +1,65 @@
+/* ============================================
+   HandOverlay — corner webcam + skeleton panel
+   ============================================ */
+
+.hand-overlay {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  width: 200px;
+  background: rgba(13, 11, 30, 0.82);
+  border: 1.5px solid rgba(94, 234, 212, 0.25);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(94, 234, 212, 0.1), 0 8px 32px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.hand-overlay__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent-teal);
+  padding: 7px 10px;
+  background: rgba(94, 234, 212, 0.05);
+  border-bottom: 1px solid rgba(94, 234, 212, 0.12);
+}
+
+.hand-overlay__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  box-shadow: 0 0 6px var(--accent-teal);
+  animation: pulse-dot 1.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* Hidden video element — only the canvas is shown */
+.hand-overlay__video {
+  display: none;
+}
+
+.hand-overlay__canvas {
+  width: 200px;
+  height: 150px;
+  display: block;
+  object-fit: cover;
+  transform: scaleX(-1); /* Mirror */
+}
+
+.hand-overlay__hint {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 5px 8px;
+  line-height: 1.3;
+}

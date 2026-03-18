@@ -1,0 +1,185 @@
+/* ============================================
+   HUD v2 — Cinematic overlay
+   ============================================ */
+
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-areas:
+    "cat  .  hand"
+    ".    .  ."
+    "ctrl .  back";
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: auto 1fr auto;
+}
+
+/* ── Shared badge base ── */
+.hud-badge {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  background: rgba(10, 8, 24, 0.7);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 10px 16px;
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  min-width: 148px;
+}
+
+.hud-badge__emoji {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.hud-badge__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hud-badge__label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.hud-badge__name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* ── Cat badge ── */
+.hud-cat {
+  grid-area: cat;
+  border-color: color-mix(in srgb, var(--cat-color) 45%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--cat-color) 20%, transparent),
+              0 4px 20px rgba(0,0,0,0.4),
+              inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.hud-cat__glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--cat-color) 15%, transparent), transparent 65%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── Hand badge ── */
+.hud-hand {
+  grid-area: hand;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.hud-hand--active {
+  border-color: rgba(94, 234, 212, 0.5);
+  box-shadow: 0 0 24px rgba(94, 234, 212, 0.18),
+              0 4px 20px rgba(0,0,0,0.4),
+              inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* pulsing dot */
+.hud-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #475569;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.hud-dot--live {
+  background: var(--accent-teal);
+  box-shadow: 0 0 8px var(--accent-teal);
+  animation: pulse-dot 1.3s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;   transform: scale(1);   }
+  50%       { opacity: 0.5; transform: scale(1.45); }
+}
+
+/* ── Controls ── */
+.hud-controls {
+  grid-area: ctrl;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-key-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.hud-key-row {
+  display: flex;
+  gap: 3px;
+}
+
+.hud-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: rgba(10, 8, 24, 0.78);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-bottom: 3px solid rgba(255,255,255,0.22);
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.hud-controls__label {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ── Back button ── */
+.hud-back-btn {
+  grid-area: back;
+  align-self: end;
+  pointer-events: auto;
+  background: rgba(10, 8, 24, 0.72);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50px;
+  padding: 9px 18px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  transition: color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.hud-back-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-purple);
+  transform: translateY(-1px);
+}

@@ -1,0 +1,99 @@
+/* ============================================
+   CatVerse — Global Design System
+   ============================================ */
+
+:root {
+  /* Candy Night Palette */
+  --bg-deep: #0a0818;
+  --bg-darker: #0d0b1e;
+  --accent-pink: #ff6fcf;
+  --accent-purple: #a78bfa;
+  --accent-teal: #5eead4;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  /* Fonts */
+  --font-display: 'Fredoka One', cursive;
+  --font-body: 'Nunito', sans-serif;
+  
+  /* Glows */
+  --glow-pink: 0 0 20px rgba(255, 111, 207, 0.4);
+  --glow-teal: 0 0 20px rgba(94, 234, 212, 0.4);
+}
+
+/* Base resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep) !important;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  user-select: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+canvas {
+  touch-action: none;
+}
+
+/* Universal Buttons */
+.btn {
+  font-family: var(--font-display);
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+  box-shadow: var(--glow-pink);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 30px rgba(255, 111, 207, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Selection checkmarks etc */
+.icon-check {
+  background: var(--accent-teal);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+}
+
+/* Custom Scrollbar for Selector grid */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-purple);
+  border-radius: 10px;
+}

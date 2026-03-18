@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/cat-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CatVerse — A gesture-controlled 3D cat adventure game built with React, Three.js, and MediaPipe." />
+    <title>CatVerse 🐱 — 3D Cat Adventure</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      body { margin: 0; background: #0a0818; color: #fff; font-family: 'Nunito', sans-serif; overflow: hidden; height: 100vh; width: 100vw; }
+      #root { width: 100%; height: 100%; display: flex; flex-direction: column; }
+      #root:empty::before {
+        content: "🐾 Booting CatVerse Engine...";
+        position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        font-size: 1.5rem; color: #a78bfa; animation: pulse 2s infinite; font-family: 'Fredoka One', cursive;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 0.4; transform: scale(0.95); } 50% { opacity: 0.9; transform: scale(1.05); } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

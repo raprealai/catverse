@@ -1,0 +1,75 @@
+/* ============================================
+   CatSelector v4 — Layering & Contrast Fix
+   ============================================ */
+
+.selector-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  background-color: #0d0b1e;
+  overflow: hidden;
+}
+
+/* BACKGROUND LAYER — Absolutely pinned beneath everything */
+.selector-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1 !important;
+  pointer-events: none;
+}
+
+/* CONTENT LAYER — Flexbox with scrolling, pinned above canvas */
+.selector-content-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding: 48px 20px;
+  overflow-y: auto;
+  background: transparent;
+  pointer-events: auto;
+}
+
+/* Reset buttons and colors for high visibility */
+.selector-title {
+  position: relative;
+  z-index: 15;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  /* Add solid glow as fallback */
+  color: #fff;
+  text-shadow: 0 0 40px rgba(167, 139, 250, 0.8), 0 0 10px rgba(255, 111, 207, 0.5);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px;
+  position: relative;
+  z-index: 20;
+}
+
+.cat-card {
+  z-index: 25;
+}
+
+.play-btn {
+  z-index: 30;
+  position: sticky;
+  bottom: 20px;
+}
